@@ -114,3 +114,28 @@ Survive it. Win it later.
 
 *Added to House of Ma'at references. This guide informs — it does not advise.
 When in doubt, survive the encounter and fight it with a lawyer, not your fists.*
+
+## 6. Get a lawyer — fast
+
+When you're being harassed, you need legal help, not a search engine.
+
+**Free and low-cost legal help:**
+
+- **Indiana Legal Services** — [indianalegalservices.org](https://www.indianalegalservices.org) — free civil legal aid for low-income Hoosiers
+- **ACLU of Indiana** — [aclu-in.org](https://www.aclu-in.org) — civil rights intake; use their police misconduct complaint form after an encounter
+- **Legal Aid Society** — [legalaid.com](https://www.legalaid.com) — national directory to find local legal aid by issue and location
+- **LawHelp.org** — [lawhelp.org](https://www.lawhelp.org) — state-by-state legal aid finder
+- **National Lawyers Guild** — [nlg.org](https://www.nlg.org) — find attorneys who handle protest and police misconduct cases
+- **Indianapolis Bar Association Lawyer Referral** — [indybar.org](https://www.indybar.org) — referral to local attorneys, many offering free initial consultations
+
+**What to do right now, before you ever need it:**
+
+1. Save two numbers in your phone under "LAWYER" — one civil-rights attorney, one criminal defense attorney. Not 911. A lawyer.
+2. Install the **ACLU Mobile Justice** app (where available) — one tap starts recording and uploads to the ACLU so footage survives even if your phone doesn't.
+3. Know your local Legal Aid intake hours and keep their number accessible.
+
+**The bigger idea this guide is building toward:** a panic button that, when you're being harassed by police, instantly starts recording, livestreams to a secure server, and puts a lawyer on your screen in real time. No searching. No waiting. One tap. That app doesn't fully exist yet — and it should.
+
+---
+
+*If you were stopped, searched, or subjected to force and believe your rights were violated, do not try to resolve it on the street. Document, preserve, and call a lawyer.*
