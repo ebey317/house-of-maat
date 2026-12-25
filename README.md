@@ -39,6 +39,7 @@ Tier 1 (deep, complete): US federal + Indiana
   222,767 sections / 49 titles (local store, data/cfr-regulations.sqlite)
 - State statutes — CC0 dataset for 7 Midwest states (IA MI MN MO ND NE SD),
   241,154 unique sections (data/midwest-statutes.sqlite)
+  (offline ask layer: `--sources midwest` and included in `all`)
 
 Tier 2 (coverage via CourtListener): every other US state + their e-filing
 portals (Odyssey / Tyler / iiCourt).
@@ -91,6 +92,9 @@ maat ask "bedbugs in my apartment, what are my options?" --sources indiana
 # Federal regulations (CFR): offline local store (CC0 + federal PD),
 # 222,767 sections across 49 titles.
 maat ask "environmental protection standards" --sources cfr
+
+# Seven Midwest state statutes: offline local store (CC0), 241,154 sections.
+maat ask "tenant repair obligations" --sources midwest
 
 # Filing pipeline: packet -> GATE 1 approval -> e-file ->
 # GATE 2 fee confirmation -> emailed copy + tracking log.

@@ -7,7 +7,7 @@ the answer says so honestly instead of answering from nothing.
 
 from __future__ import annotations
 
-from maat.connectors import cfr_regulations
+from maat.connectors import cfr_regulations, midwest_statutes
 from maat.connectors.courtlistener import search_cases
 from maat.connectors.indiana_pests import indiana_pests_guidance
 from maat.connectors.seeds import seed_context
@@ -19,6 +19,12 @@ _ASK_LIMIT = 5
 _SUPREME_SOURCES = ("all", "supreme")
 _INDIANA_SOURCES = ("all", "indiana")
 _CFR_SOURCES = ("all", "cfr")
+_MIDWEST_SOURCES = ("all", "midwest")
+
+_MIDWEST_STATES = {
+    "ia": "Iowa", "mi": "Michigan", "mn": "Minnesota", "mo": "Missouri",
+    "nd": "North Dakota", "ne": "Nebraska", "sd": "South Dakota",
+}
 
 
 def _case_label(case: dict) -> str:
@@ -57,6 +63,34 @@ def _cfr_digest(question: str, limit: int = 5) -> str:
     return "\n\n".join(out)
 
 
+def _midwest_digest(question: str, per_state: int = 2, max_total: int = 12) -> str:
+    """Matching sections from the seven-state store, with short excerpts."""
+    try:
+        if midwest_statutes.counts() is None:
+            return ""
+        hits = []
+        for code in _MIDWEST_STATES:
+            for r in midwest_statutes.search(code, question, limit=per_state):
+                hits.append((code, r))
+            if len(hits) >= max_total:
+                break
+        if not hits:
+            return ""
+        out = ["State statutes (Midwest, CC0 dataset) — matching sections from the local store:"]
+        for i, (code, r) in enumerate(hits[:max_total], start=1):
+            full = midwest_statutes.get(code, r["citation"]) or {}
+            text = " ".join((full.get("text") or "").split())
+            if len(text) > 320:
+                text = text[:320].rstrip() + "…"
+            out.append(
+                f"{i}. [{_MIDWEST_STATES[code]}] {r['citation']} — "
+                f"{r.get('title') or ''}\n   {text}"
+            )
+        return "\n\n".join(out)
+    except Exception:
+        return ""
+
+
 def ask_mode(question: str, sources: str = "all") -> str:
     """Answer a legal question in plain English from live sources.
 
@@ -71,6 +105,7 @@ def ask_mode(question: str, sources: str = "all") -> str:
     use_supreme = sources in _SUPREME_SOURCES
     use_indiana = sources in _INDIANA_SOURCES
     use_cfr = sources in _CFR_SOURCES
+    use_midwest = sources in _MIDWEST_SOURCES
 
     if sources == "indiana":
         # Offline-only answer: the bundled Indiana pest/habitability guide.
@@ -97,6 +132,24 @@ def ask_mode(question: str, sources: str = "all") -> str:
             "scripts/build_cfr_regulations.py).\n\n" + FOOTER
         )
 
+    if sources == "midwest":
+        # Offline-only answer: the local seven-state store. No live calls.
+        if midwest_statutes.counts() is None:
+            return (
+                "Question: " + question + "\n\n"
+                "Cannot answer: the Midwest state-statute store is not built "
+                "yet (data/midwest-statutes.sqlite). Run: "
+                "python3 scripts/build_midwest_statutes.py\n\n" + FOOTER
+            )
+        digest = _midwest_digest(question)
+        if digest:
+            return digest + "\n\n" + FOOTER
+        return (
+            "Question: " + question + "\n\n"
+            "No section matched that question in the seven-state store "
+            "(IA MI MN MO ND NE SD).\n\n" + FOOTER
+        )
+
     if use_supreme:
         try:
             lines += [supreme_law_answer(question, limit=_ASK_LIMIT), ""]
@@ -121,6 +174,15 @@ def ask_mode(question: str, sources: str = "all") -> str:
         # 'all' also carries the offline federal CFR layer.
         try:
             digest = _cfr_digest(question)
+        except Exception:
+            digest = ""
+        if digest:
+            lines += [digest, ""]
+
+    if use_midwest and sources == "all":
+        # 'all' also carries the offline seven-state layer.
+        try:
+            digest = _midwest_digest(question)
         except Exception:
             digest = ""
         if digest:
