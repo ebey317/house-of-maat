@@ -1,0 +1,58 @@
+{
+  "dataset": "docketx/us-statutes-full",
+  "license": "CC0-1.0",
+  "branch": "legislative",
+  "source_url": "https://huggingface.co/datasets/docketx/us-statutes-full",
+  "states": {
+    "ia": {
+      "name": "Iowa",
+      "sections": 40595,
+      "rows_in_parquet": 40596,
+      "parquet_sha256": "be98b6308e79833410ce4bfc5910cb94b038503feb19b0be13d6f12077483dd6",
+      "source_doc_date": "2026"
+    },
+    "mi": {
+      "name": "Michigan",
+      "sections": 43503,
+      "rows_in_parquet": 43503,
+      "parquet_sha256": "8634226fa475b8e17d82a6f32a5c60a950add71e8a64cdd35ff00a98e6b50d58",
+      "source_doc_date": "2026-12-09"
+    },
+    "mn": {
+      "name": "Minnesota",
+      "sections": 22251,
+      "rows_in_parquet": 22252,
+      "parquet_sha256": "ee6236941c3eed39e31524557344c943317328f4f7d3d0abfd215fe4eb79d855",
+      "source_doc_date": "2026-12-01"
+    },
+    "mo": {
+      "name": "Missouri",
+      "sections": 27165,
+      "rows_in_parquet": 27274,
+      "parquet_sha256": "ef013a435e4b807973889bf1d67d978bef247e967fd8c6fad5c2206e98f69101",
+      "source_doc_date": "2026-12-16"
+    },
+    "nd": {
+      "name": "North Dakota",
+      "sections": 29115,
+      "rows_in_parquet": 29115,
+      "parquet_sha256": "beb9f13ef5264fdb0f11c2ee2c6a6f3b08539f206e977cc51fc81571ac8765fb",
+      "source_doc_date": "2026-12-16"
+    },
+    "ne": {
+      "name": "Nebraska",
+      "sections": 39853,
+      "rows_in_parquet": 39853,
+      "parquet_sha256": "0f1f67a355bbb398cfc18ab4ca73771b4eb53161871453d07eee9178c68b8401",
+      "source_doc_date": "2026-12-01"
+    },
+    "sd": {
+      "name": "South Dakota",
+      "sections": 38672,
+      "rows_in_parquet": 38672,
+      "parquet_sha256": "729405d58e7648e52a3936a8de87900ea5d4d27d5e264988e68a0485a7ee3ee7",
+      "source_doc_date": "2026-12-16"
+    }
+  },
+  "total_sections": 241154
+}

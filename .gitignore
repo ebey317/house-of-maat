@@ -13,3 +13,7 @@ output/
 !templates/forms/*.docx
 
 data/*.sqlite
+
+# bulk statutory data (regenerable via scripts/build_midwest_statutes.py)
+data/raw/
+*.parquet
