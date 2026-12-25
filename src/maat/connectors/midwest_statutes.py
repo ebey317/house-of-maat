@@ -12,6 +12,8 @@ Public functions:
 
 from __future__ import annotations
 
+import re
+
 import sqlite3
 from pathlib import Path
 
@@ -92,6 +94,86 @@ def search(state: str, query: str, limit: int = 10, db_path: Path | None = None)
         return [
             {"id": r[0], "citation": r[1], "title": r[2], "source": r[3], "license": r[4]}
             for r in rows
+        ]
+    finally:
+        db.close()
+
+
+MIDWEST_STATES = {
+    "ia": "Iowa", "mi": "Michigan", "mn": "Minnesota", "mo": "Missouri",
+    "nd": "North Dakota", "ne": "Nebraska", "sd": "South Dakota",
+}
+
+
+def _tokenize(query: str) -> list[str]:
+    return [t for t in re.split(r"[^a-z0-9]+", query.lower()) if t]
+
+
+def _score_row(citation, title, text, terms) -> float:
+    t = (title or "").lower()
+    c = (citation or "").lower()
+    full = (text or "").lower()
+    phrase = " ".join(terms)
+    score = 0.0
+    if phrase and phrase in t:
+        score += 100
+    if phrase and phrase in c:
+        score += 80
+    score += 30 * sum(1 for w in terms if w in t)
+    score += 15 * sum(1 for w in terms if w in c)
+    score += 4 * sum(1 for w in terms if w in full)
+    if terms and all(w in (t + " " + c) for w in terms):
+        score += 50
+    return score
+
+
+def search_ranked(question: str, limit: int = 12, per_state: int = 25,
+                  db_path: Path | None = None) -> list[dict]:
+    """Candidate sections per state, scored and globally ranked by relevance.
+
+    Title/citation matches outrank text-only matches; phrase matches outrank
+    term matches; results are de-duplicated and capped at `limit`.
+    """
+    db = _connect(db_path)
+    if db is None:
+        return []
+    try:
+        terms = _tokenize(question)
+        if not terms:
+            return []
+        collected: dict[str, tuple] = {}
+        for code in MIDWEST_STATES:
+            for w in terms:
+                for rid, citation, title, text, license in db.execute(
+                    "SELECT id, citation, title, text, license FROM sections "
+                    "WHERE jurisdiction = ? AND (citation LIKE ? OR title LIKE ?) LIMIT ?",
+                    [code, f"%{w}%", f"%{w}%", per_state],
+                ).fetchall():
+                    collected.setdefault(rid, (code, rid, citation, title, text, license))
+                for rid, citation, title, text, license in db.execute(
+                    "SELECT id, citation, title, text, license FROM sections "
+                    "WHERE jurisdiction = ? AND text LIKE ? LIMIT ?",
+                    [code, f"%{w}%", per_state],
+                ).fetchall():
+                    collected.setdefault(rid, (code, rid, citation, title, text, license))
+        min_terms = 2 if len(terms) >= 2 else 1
+        scored = []
+        for code, rid, citation, title, text, license in collected.values():
+            blob = ((title or "") + " " + (citation or "") + " " + (text or "")).lower()
+            if sum(1 for w in terms if w in blob) < min_terms:
+                continue
+            scored.append((
+                _score_row(citation, title, text, terms),
+                code, rid, citation, title, text, license,
+            ))
+        scored.sort(key=lambda x: (-x[0], x[3]))
+        return [
+            {
+                "id": rid, "state": code, "state_name": MIDWEST_STATES[code],
+                "citation": citation, "title": title, "score": round(sc, 1),
+                "text": text, "license": license,
+            }
+            for sc, code, rid, citation, title, text, license in scored[:limit]
         ]
     finally:
         db.close()

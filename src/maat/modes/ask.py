@@ -63,32 +63,24 @@ def _cfr_digest(question: str, limit: int = 5) -> str:
     return "\n\n".join(out)
 
 
-def _midwest_digest(question: str, per_state: int = 2, max_total: int = 12) -> str:
-    """Matching sections from the seven-state store, with short excerpts."""
+def _midwest_digest(question: str, limit: int = 12) -> str:
+    """Ranked sections from the seven-state store, with short excerpts."""
     try:
-        if midwest_statutes.counts() is None:
-            return ""
-        hits = []
-        for code in _MIDWEST_STATES:
-            for r in midwest_statutes.search(code, question, limit=per_state):
-                hits.append((code, r))
-            if len(hits) >= max_total:
-                break
-        if not hits:
-            return ""
-        out = ["State statutes (Midwest, CC0 dataset) — matching sections from the local store:"]
-        for i, (code, r) in enumerate(hits[:max_total], start=1):
-            full = midwest_statutes.get(code, r["citation"]) or {}
-            text = " ".join((full.get("text") or "").split())
-            if len(text) > 320:
-                text = text[:320].rstrip() + "…"
-            out.append(
-                f"{i}. [{_MIDWEST_STATES[code]}] {r['citation']} — "
-                f"{r.get('title') or ''}\n   {text}"
-            )
-        return "\n\n".join(out)
+        rows = midwest_statutes.search_ranked(question, limit=limit)
     except Exception:
         return ""
+    if not rows:
+        return ""
+    out = ["State statutes (Midwest, CC0 dataset) — matching sections, ranked by relevance:"]
+    for i, r in enumerate(rows, start=1):
+        text = " ".join((r.get("text") or "").split())
+        if len(text) > 320:
+            text = text[:320].rstrip() + "…"
+        out.append(
+            f"{i}. [{r['state_name']}] {r['citation']} — "
+            f"{r.get('title') or ''}\n   {text}"
+        )
+    return "\n\n".join(out)
 
 
 def ask_mode(question: str, sources: str = "all") -> str:
