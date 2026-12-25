@@ -16,7 +16,12 @@ def _skip_on_rate_limit(exc):
 
 
 def test_courtlistener_search_live():
-    results = courtlistener.search_cases('adverse possession', limit=2)
+    try:
+        results = courtlistener.search_cases('adverse possession', limit=2)
+    except requests.HTTPError as e:
+        _skip_on_rate_limit(e)
+    except requests.RequestException:
+        pytest.skip('CourtListener unreachable')
     assert len(results) >= 1, 'expected live CourtListener results'
     first = results[0]
     assert first.get('caseName'), 'result should have a caseName'
