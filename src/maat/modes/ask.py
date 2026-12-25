@@ -8,6 +8,7 @@ the answer says so honestly instead of answering from nothing.
 from __future__ import annotations
 
 from maat.connectors.courtlistener import search_cases
+from maat.connectors.indiana_pests import indiana_pests_guidance
 from maat.connectors.seeds import seed_context
 from maat.connectors.supreme import supreme_law_answer
 
@@ -15,6 +16,7 @@ FOOTER = "Research aid only — not legal advice. Verify with a licensed attorne
 
 _ASK_LIMIT = 5
 _SUPREME_SOURCES = ("all", "supreme")
+_INDIANA_SOURCES = ("all", "indiana")
 
 
 def _case_label(case: dict) -> str:
@@ -47,6 +49,20 @@ def ask_mode(question: str, sources: str = "all") -> str:
 
     use_courtlistener = sources in ("all", "courtlistener")
     use_supreme = sources in _SUPREME_SOURCES
+    use_indiana = sources in _INDIANA_SOURCES
+
+    if sources == "indiana":
+        # Offline-only answer: the bundled Indiana pest/habitability guide.
+        # No live calls; never invents text, says so when nothing matches.
+        guidance = indiana_pests_guidance(question)
+        if guidance:
+            return guidance + "\n\n" + FOOTER
+        return (
+            "Question: " + question + "\n\n"
+            "No bundled Indiana pest/habitability section matched that "
+            "question (index at references/indiana-pests-habitability.md).\n\n"
+            + FOOTER
+        )
 
     if use_supreme:
         try:
@@ -58,6 +74,15 @@ def ask_mode(question: str, sources: str = "all") -> str:
                 f"({type(exc).__name__}: {exc}) — case-law search below still runs.",
                 "",
             ]
+
+    if use_indiana and sources == "all":
+        # 'all' also carries the offline Indiana pest/habitability layer.
+        try:
+            guidance = indiana_pests_guidance(question)
+        except Exception as exc:
+            guidance = ""
+        if guidance:
+            lines += [guidance, ""]
 
     try:
         seed_text = seed_context(question, sources)

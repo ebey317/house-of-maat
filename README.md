@@ -72,6 +72,9 @@ maat research "tenant retaliation security deposit Indiana"
 # (CourtListener) + U.S. Code (GovInfo). `all` includes this layer.
 maat ask "can police search my car without a warrant?" --sources supreme
 
+# Indiana pest/habitability guidance: offline reference (bundled).
+maat ask "bedbugs in my apartment, what are my options?" --sources indiana
+
 # Filing pipeline: packet -> GATE 1 approval -> e-file ->
 # GATE 2 fee confirmation -> emailed copy + tracking log.
 maat file --type small-claims-complaint --evidence ./my-case/ --output ./packet
