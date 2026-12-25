@@ -35,6 +35,10 @@ Tier 1 (deep, complete): US federal + Indiana
 - Regulations.gov + eCFR — federal rulemaking
 - Indiana — Doxpop, indianajudiciary.gov self-help forms, Indiana Rules of
   Trial Procedure and Small Claims Rules
+- CFR — federal regulations, docketx/us-regulations (CC0 + federal PD),
+  222,767 sections / 49 titles (local store, data/cfr-regulations.sqlite)
+- State statutes — CC0 dataset for 7 Midwest states (IA MI MN MO ND NE SD),
+  241,154 unique sections (data/midwest-statutes.sqlite)
 
 Tier 2 (coverage via CourtListener): every other US state + their e-filing
 portals (Odyssey / Tyler / iiCourt).
@@ -83,6 +87,10 @@ maat file-drive --type motion-skeleton --evidence ./evidence --matter "Smith v J
 
 # Indiana pest/habitability guidance: offline reference (bundled).
 maat ask "bedbugs in my apartment, what are my options?" --sources indiana
+
+# Federal regulations (CFR): offline local store (CC0 + federal PD),
+# 222,767 sections across 49 titles.
+maat ask "environmental protection standards" --sources cfr
 
 # Filing pipeline: packet -> GATE 1 approval -> e-file ->
 # GATE 2 fee confirmation -> emailed copy + tracking log.

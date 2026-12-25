@@ -1,0 +1,206 @@
+{
+  "dataset": "docketx/us-regulations",
+  "license": "CC0-1.0 + federal public domain (17 U.S.C. 105)",
+  "branch": "executive",
+  "snapshot_date": "2026-09-11",
+  "source_url": "https://huggingface.co/datasets/docketx/us-regulations",
+  "titles": {
+    "1": {
+      "records": 271,
+      "file_sha256": "a0f2bba8f986e90777308eec399b342333d427be86e1309a15aa324b316cde68"
+    },
+    "2": {
+      "records": 1577,
+      "file_sha256": "db9c7969cf43291840c9cd05090b2c8c9cc2d755292192b3615016a298e2949f"
+    },
+    "3": {
+      "records": 20,
+      "file_sha256": "92ee2026a4be9dd9fffb323e24e1f55009408084ff18359ba9d2b20e16c7d576"
+    },
+    "4": {
+      "records": 221,
+      "file_sha256": "10fc122db54359d847bdf90ee67c9951c39e6fb702301bdb2c38413736101fe2"
+    },
+    "5": {
+      "records": 5340,
+      "file_sha256": "6149c4a4ab63b7dfcee6dbd15fedb87691e81a28f064fedb8e5339bd9658cce1"
+    },
+    "6": {
+      "records": 589,
+      "file_sha256": "30479ab19403824c484680f5978bfa53af17c2a96cd9679a12b0c017bc3cfa79"
+    },
+    "7": {
+      "records": 16373,
+      "file_sha256": "972046f822e89121dccaa56066aa6e2f5825a184d9c5d6f2571f8090a89f78d0"
+    },
+    "8": {
+      "records": 923,
+      "file_sha256": "954ef77f90711f9011d674c5b008a72f45ddc50d06ab2b2004407ca2477a29f0"
+    },
+    "9": {
+      "records": 2340,
+      "file_sha256": "208845d2d7e79abd2b7ca8c1a1260af3cb2e3fe8b32dc1307c3428053987e3a0"
+    },
+    "10": {
+      "records": 5344,
+      "file_sha256": "3339bfab628fd8764956a50a6f2ea04e4fd4144140849b2c2d6fada3703f5a17"
+    },
+    "11": {
+      "records": 560,
+      "file_sha256": "cf902107ddb968c142b4ce46a2aefcb5ac44366c1dd0d01e2e06b1da679cb310"
+    },
+    "12": {
+      "records": 7171,
+      "file_sha256": "2231fb869200350a8a2d26ee67d483be398690477347799610d872a1d835b363"
+    },
+    "13": {
+      "records": 1657,
+      "file_sha256": "e1ee5726103f2b5eab499802f19a09b3ed7a2b365c644bb57a2188bf0ea0bcaa"
+    },
+    "14": {
+      "records": 6370,
+      "file_sha256": "7d1e752b7afacae2b81e4678b249dfc2635d9abfea5e1b0c7c4eb7ae63b4d2ec"
+    },
+    "15": {
+      "records": 2348,
+      "file_sha256": "58a619ede878401ff9243c02e6e551ab113dde823ee09293887049e402d3d274"
+    },
+    "16": {
+      "records": 2194,
+      "file_sha256": "9cc6a932e380f5e1a411cd3a43bab982f9e18d91a3a5b14b568f1f40df3a7e7d"
+    },
+    "17": {
+      "records": 3394,
+      "file_sha256": "68abb45c3f032c9a541295e0845739642ec717ee109385f6f9c7041adbd45c4c"
+    },
+    "18": {
+      "records": 2026,
+      "file_sha256": "1c36cc92f1b6df167216b10277df584ffbe4d55b4b85db6cc9dc1178a9e03a26"
+    },
+    "19": {
+      "records": 3132,
+      "file_sha256": "da1053178bed9efe129b48ece2f3ef6ca2b1399a38321993bc6436989bc182e9"
+    },
+    "20": {
+      "records": 5589,
+      "file_sha256": "ab4b237e7f734652bc0c044d5dab4f6a8e3c2f9cda7f1e32dade685fd4828672"
+    },
+    "21": {
+      "records": 8333,
+      "file_sha256": "d5d950eaf9975373455416fdb60df6162078edf3e8972db582df3b6624879659"
+    },
+    "22": {
+      "records": 3311,
+      "file_sha256": "509010c13d36c7804a5a9f52c33f66f943297da5bebd0d063b80f96f2dfc235f"
+    },
+    "23": {
+      "records": 1015,
+      "file_sha256": "c679172f3fe38387794748e29ae522be0e127245e8d9773ff2d9aca589e20c34"
+    },
+    "24": {
+      "records": 4848,
+      "file_sha256": "9d370794350260bac1ed68aa2a721ad0f9a4380a287ce91edb2b118aae2e0b39"
+    },
+    "25": {
+      "records": 4710,
+      "file_sha256": "9ec06cb8dff44f72234068f9249a4be031903d60a79176127bf3566979ddcc0d"
+    },
+    "26": {
+      "records": 6013,
+      "file_sha256": "144c05f769c8f9498591706a02ee582db990c9f3f3f32cdde65afe52f822e277"
+    },
+    "27": {
+      "records": 3857,
+      "file_sha256": "7aaeda977e7bdc4e396097efd84fac73d96447c49ee44e54b4bffe0dc0830927"
+    },
+    "28": {
+      "records": 3051,
+      "file_sha256": "90a27e7a94db3d6d28657b4f26b280ba1d92d2f0c9335b54dbd242f17461d471"
+    },
+    "29": {
+      "records": 7201,
+      "file_sha256": "b020f391513782b4a534a7034f4aa52bb2c36f43dd517e8a0105431186de4981"
+    },
+    "30": {
+      "records": 5793,
+      "file_sha256": "9ad27c43be3c0af9ac04db5b69d8478d5a9f193adac7878b785b4d0ef6ece8ca"
+    },
+    "31": {
+      "records": 5345,
+      "file_sha256": "120214e1e128d251c0711dd19a54debf469dd725b757b2d38ad533680e063ee6"
+    },
+    "32": {
+      "records": 3702,
+      "file_sha256": "d56a7bb515ac7bbecbd7d7b54dad340697e84c9161eab98ffc6b1573c5e2941e"
+    },
+    "33": {
+      "records": 4619,
+      "file_sha256": "2a741f1e994bf014b0ce494414acbd5f29aa3d5aa306a8293ca1c0d437586f84"
+    },
+    "34": {
+      "records": 3170,
+      "file_sha256": "5a435f7ab61e2cdff40d45a66b205ba506a4bfad634b67511686f0bb6af89ea7"
+    },
+    "36": {
+      "records": 3081,
+      "file_sha256": "ad19df126c02be9855ac7306bfc893267e3f6533903b3dfe48d4277d3913a03a"
+    },
+    "37": {
+      "records": 1267,
+      "file_sha256": "c021709b194aacb6d1301fe7a500d32190783c33c5069705924c5d946169b444"
+    },
+    "38": {
+      "records": 2871,
+      "file_sha256": "5561764a0e152c60090fab5ce08e2400f9ab34d7fb1b2a12b96d242107a7bd7e"
+    },
+    "39": {
+      "records": 1125,
+      "file_sha256": "c7cee3a13520a814105e56bc441d49764cea2762325be2cd646e63fb2b40c3dc"
+    },
+    "40": {
+      "records": 24639,
+      "file_sha256": "883ef073ba002d1f5471819b59450f59400e0ab8bc5ea5a585dbce2d1add45dd"
+    },
+    "41": {
+      "records": 2945,
+      "file_sha256": "d7b0e6184f87b7c600e97add21db9a4eabd0e5cbd5a861216a69f2cbdbac7a5d"
+    },
+    "42": {
+      "records": 7244,
+      "file_sha256": "435c5238ba4241fad7cba688e0fb399f05708048792e94b6e86ad96fd7482cba"
+    },
+    "43": {
+      "records": 5207,
+      "file_sha256": "f3b4877745e638069c3d0c50c992253fbfec37d633c11eaf36d9e1647fa9ea52"
+    },
+    "44": {
+      "records": 907,
+      "file_sha256": "11c69804bf726e72d2e1ddcccdb79c56fb5a781e24b3c0683477dda7d3ec7f67"
+    },
+    "45": {
+      "records": 5652,
+      "file_sha256": "4627a46f599cd8af6ae73e4e66c59e8638529f96078dac9e2341da64b4eba415"
+    },
+    "46": {
+      "records": 8372,
+      "file_sha256": "85b824c12722586c578bd81a72564d122a12f3931fb0d68e0401fcdd8b02f964"
+    },
+    "47": {
+      "records": 4734,
+      "file_sha256": "7fe667ec6668f81baf63fa3e36e3c78606f38adaeba2ba2e1bb4b2f0b0a7331a"
+    },
+    "48": {
+      "records": 10128,
+      "file_sha256": "8b9c343af26d149ba8e4f25c11f89286455c310d579a025afd40b0263f12096c"
+    },
+    "49": {
+      "records": 8944,
+      "file_sha256": "dd00c078a273dad11f6f2a44e3afbeb7adce24438afe18dc99db24f927d8dce9"
+    },
+    "50": {
+      "records": 3244,
+      "file_sha256": "a1431079e31833ee702f21cb980551a7279c54b18a78a41f2430b90c6d1e7da3"
+    }
+  },
+  "total_sections": 222767
+}

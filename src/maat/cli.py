@@ -126,7 +126,7 @@ def file_drive_cmd(case_type, evidence, matter, output, court_id, jurisdiction, 
 
 @cli.command("ask")
 @click.argument("question")
-@click.option("--sources", default="all", help="Sources to query: all, maat, blacks, courtlistener, supreme, indiana")
+@click.option("--sources", default="all", help="Sources to query: all, maat, blacks, courtlistener, supreme, indiana, cfr")
 def ask_cmd(question, sources):
     """Answer a legal question with citations."""
     click.echo(ask_mode(question, sources))

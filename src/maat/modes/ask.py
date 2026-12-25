@@ -7,6 +7,7 @@ the answer says so honestly instead of answering from nothing.
 
 from __future__ import annotations
 
+from maat.connectors import cfr_regulations
 from maat.connectors.courtlistener import search_cases
 from maat.connectors.indiana_pests import indiana_pests_guidance
 from maat.connectors.seeds import seed_context
@@ -17,6 +18,7 @@ FOOTER = "Research aid only — not legal advice. Verify with a licensed attorne
 _ASK_LIMIT = 5
 _SUPREME_SOURCES = ("all", "supreme")
 _INDIANA_SOURCES = ("all", "indiana")
+_CFR_SOURCES = ("all", "cfr")
 
 
 def _case_label(case: dict) -> str:
@@ -37,6 +39,24 @@ def _case_source_line(case: dict) -> str:
     return f"{_case_label(case)} [{status}] — {link}"
 
 
+def _cfr_digest(question: str, limit: int = 5) -> str:
+    """Matching CFR sections from the local store, with short text excerpts."""
+    try:
+        rows = cfr_regulations.search(question, limit=limit)
+    except Exception:
+        return ""
+    if not rows:
+        return ""
+    out = ["Federal regulations (CFR) — matching sections from the local store:"]
+    for i, r in enumerate(rows, start=1):
+        full = cfr_regulations.get(r["citation"]) or {}
+        text = " ".join((full.get("text") or "").split())
+        if len(text) > 400:
+            text = text[:400].rstrip() + "…"
+        out.append(f"{i}. {r['citation']} — {r.get('title') or ''}\n   {text}")
+    return "\n\n".join(out)
+
+
 def ask_mode(question: str, sources: str = "all") -> str:
     """Answer a legal question in plain English from live sources.
 
@@ -50,6 +70,7 @@ def ask_mode(question: str, sources: str = "all") -> str:
     use_courtlistener = sources in ("all", "courtlistener")
     use_supreme = sources in _SUPREME_SOURCES
     use_indiana = sources in _INDIANA_SOURCES
+    use_cfr = sources in _CFR_SOURCES
 
     if sources == "indiana":
         # Offline-only answer: the bundled Indiana pest/habitability guide.
@@ -62,6 +83,18 @@ def ask_mode(question: str, sources: str = "all") -> str:
             "No bundled Indiana pest/habitability section matched that "
             "question (index at references/indiana-pests-habitability.md).\n\n"
             + FOOTER
+        )
+
+    if sources == "cfr":
+        # Offline-only answer: the local federal CFR store. No live calls.
+        digest = _cfr_digest(question)
+        if digest:
+            return digest + "\n\n" + FOOTER
+        return (
+            "Question: " + question + "\n\n"
+            "No CFR section matched that question in the local store "
+            "(data/cfr-regulations.sqlite; built by "
+            "scripts/build_cfr_regulations.py).\n\n" + FOOTER
         )
 
     if use_supreme:
@@ -83,6 +116,15 @@ def ask_mode(question: str, sources: str = "all") -> str:
             guidance = ""
         if guidance:
             lines += [guidance, ""]
+
+    if use_cfr and sources == "all":
+        # 'all' also carries the offline federal CFR layer.
+        try:
+            digest = _cfr_digest(question)
+        except Exception:
+            digest = ""
+        if digest:
+            lines += [digest, ""]
 
     try:
         seed_text = seed_context(question, sources)
