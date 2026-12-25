@@ -45,18 +45,17 @@ def _case_source_line(case: dict) -> str:
     return f"{_case_label(case)} [{status}] — {link}"
 
 
-def _cfr_digest(question: str, limit: int = 5) -> str:
-    """Matching CFR sections from the local store, with short text excerpts."""
+def _cfr_digest(question: str, limit: int = 12) -> str:
+    """Ranked CFR sections from the local store, with short text excerpts."""
     try:
-        rows = cfr_regulations.search(question, limit=limit)
+        rows = cfr_regulations.search_ranked(question, limit=limit)
     except Exception:
         return ""
     if not rows:
         return ""
-    out = ["Federal regulations (CFR) — matching sections from the local store:"]
+    out = ["Federal regulations (CFR) — matching sections, ranked by relevance:"]
     for i, r in enumerate(rows, start=1):
-        full = cfr_regulations.get(r["citation"]) or {}
-        text = " ".join((full.get("text") or "").split())
+        text = " ".join((r.get("text") or "").split())
         if len(text) > 400:
             text = text[:400].rstrip() + "…"
         out.append(f"{i}. {r['citation']} — {r.get('title') or ''}\n   {text}")
