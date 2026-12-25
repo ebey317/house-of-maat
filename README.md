@@ -68,6 +68,10 @@ pip install -e .
 maat ask "what is adverse possession in Indiana?"
 maat research "tenant retaliation security deposit Indiana"
 
+# Supreme-law floor only: bundled Constitution (offline) + SCOTUS opinions
+# (CourtListener) + U.S. Code (GovInfo). `all` includes this layer.
+maat ask "can police search my car without a warrant?" --sources supreme
+
 # Filing pipeline: packet -> GATE 1 approval -> e-file ->
 # GATE 2 fee confirmation -> emailed copy + tracking log.
 maat file --type small-claims-complaint --evidence ./my-case/ --output ./packet

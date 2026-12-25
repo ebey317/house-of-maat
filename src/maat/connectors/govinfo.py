@@ -59,6 +59,12 @@ def search_statutes(query: str, limit: int = 10):
 
 
 def get_collection_info(collection: str = 'USCODE'):
-    r = requests.get(BASE + 'collections/' + collection, params={'api_key': KEY}, timeout=30)
+    # The undated single-collection route (GET /collections/<CODE>) returns
+    # HTTP 500 from GovInfo's side; collection metadata is served by the
+    # list endpoint, so look the code up there instead.
+    r = requests.get(BASE + 'collections', params={'api_key': KEY}, timeout=30)
     r.raise_for_status()
-    return r.json()
+    for entry in r.json().get('collections', []):
+        if entry.get('collectionCode') == collection:
+            return entry
+    raise ValueError(f'unknown GovInfo collection: {collection}')

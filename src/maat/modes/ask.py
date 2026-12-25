@@ -9,10 +9,12 @@ from __future__ import annotations
 
 from maat.connectors.courtlistener import search_cases
 from maat.connectors.seeds import seed_context
+from maat.connectors.supreme import supreme_law_answer
 
 FOOTER = "Research aid only — not legal advice. Verify with a licensed attorney."
 
 _ASK_LIMIT = 5
+_SUPREME_SOURCES = ("all", "supreme")
 
 
 def _case_label(case: dict) -> str:
@@ -36,13 +38,26 @@ def _case_source_line(case: dict) -> str:
 def ask_mode(question: str, sources: str = "all") -> str:
     """Answer a legal question in plain English from live sources.
 
-    Structure: short answer, key findings, seed sources, a numbered
-    Sources section with inline citations, then the research-aid footer.
-    Every citation is drawn from live API results; nothing is invented.
+    Structure: federal floor (supreme law tiers), short answer, key findings,
+    seed sources, a numbered Sources section with inline citations, then the
+    research-aid footer. Every citation is drawn from live API results or the
+    bundled Constitution index; nothing is invented.
     """
     lines: list[str] = [f"Question: {question}", ""]
 
     use_courtlistener = sources in ("all", "courtlistener")
+    use_supreme = sources in _SUPREME_SOURCES
+
+    if use_supreme:
+        try:
+            lines += [supreme_law_answer(question, limit=_ASK_LIMIT), ""]
+        except Exception as exc:
+            # The supreme layer must never blank the rest of the answer.
+            lines += [
+                f"Federal floor (supreme law): unavailable "
+                f"({type(exc).__name__}: {exc}) — case-law search below still runs.",
+                "",
+            ]
 
     try:
         seed_text = seed_context(question, sources)
