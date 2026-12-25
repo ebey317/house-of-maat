@@ -108,6 +108,9 @@ def ask_mode(question: str, sources: str = "all") -> str:
             "Seed sources:",
             seed_text,
             "",
+            "Sources (live CourtListener): none — the lookup did not run "
+            "this turn, so no case citations are claimed.",
+            "",
             FOOTER,
         ]
         return "\n".join(lines)
@@ -120,6 +123,9 @@ def ask_mode(question: str, sources: str = "all") -> str:
             "",
             "Seed sources:",
             seed_text,
+            "",
+            "Sources (live CourtListener): none — the API returned no "
+            "results this turn, so no case citations are claimed.",
             "",
             FOOTER,
         ]

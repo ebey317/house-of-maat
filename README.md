@@ -72,6 +72,15 @@ maat research "tenant retaliation security deposit Indiana"
 # (CourtListener) + U.S. Code (GovInfo). `all` includes this layer.
 maat ask "can police search my car without a warrant?" --sources supreme
 
+# Review gate: prepare -> queue -> human approval -> file
+# Builds the packet, uploads it to the matter's 02_Review folder with a
+# REVIEW_MANIFEST (PENDING_REVIEW) and files NOTHING. The human reviews,
+# places an APPROVED marker in that folder (or tells you to submit), and
+# only then does it copy the packet + FILED_MANIFEST to 03_Filed.
+maat file-drive --type motion-skeleton --evidence ./evidence --matter "Smith v Jones"
+# To file after your explicit approval:
+maat file-drive --type motion-skeleton --evidence ./evidence --matter "Smith v Jones" --submit
+
 # Indiana pest/habitability guidance: offline reference (bundled).
 maat ask "bedbugs in my apartment, what are my options?" --sources indiana
 

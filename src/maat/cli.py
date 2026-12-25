@@ -27,6 +27,13 @@ from maat.modes.file import file_mode
 from maat.modes.ask import ask_mode
 from maat.modes.research import research_mode
 from maat.filing.credentials import CredentialStore, CredentialError
+from maat.filing.review_gate import file_review
+from maat.filing_drive import DriveUploader, ensure_tree, matter_tree
+
+
+def _matter_drive_ids(matter: str) -> dict:
+    tree = ensure_tree()
+    return matter_tree(matter, tree["matters"])
 
 
 @click.group()
@@ -68,6 +75,53 @@ def file_cmd(case_type, evidence, output, court_id, jurisdiction, filing_type,
         check_citations=not no_citation_check,
     )
     click.echo(summary)
+
+
+@cli.command("file-drive")
+@click.option("--type", "case_type", required=True, help="Template/case type, e.g. motion-skeleton.")
+@click.option("--evidence", required=True, help="Folder of .txt/.md evidence files.")
+@click.option("--matter", required=True, help="Matter name (Drive folder under 01_Matters).")
+@click.option("--output", default="./packet", help="Local packet folder.")
+@click.option("--court", "court_id", default=None, help="Court id, e.g. in-odyssey.")
+@click.option("--jurisdiction", default="Indiana", help="Fee-table jurisdiction.")
+@click.option("--filing-type", default=None, help="Fee-table filing type.")
+@click.option("--submit", is_flag=True, help="Submit only after explicit approval (default: prepare + review queue).")
+def file_drive_cmd(case_type, evidence, matter, output, court_id, jurisdiction, filing_type, submit):
+    """Prepare a filing packet, queue it in Drive for human review, and
+    file only after explicit approval.
+
+    Default: build the packet, upload it to the matter's 02_Review folder
+    with a REVIEW_MANIFEST (PENDING_REVIEW), and stop. Nothing is filed.
+
+    With --submit: the caller must have approved. Approval is either the
+    --submit flag (the human said submit) or an APPROVED marker the human
+    placed. It never infers approval.
+    """
+    ids = _matter_drive_ids(matter)
+    drive = DriveUploader()
+    result = file_review(
+        matter,
+        review_dir=ids["review"],
+        filed_dir=ids["filed"],
+        drive=drive,
+        evidence_path=evidence,
+        packet_dir=output,
+        approve=submit,
+        court_id=court_id,
+        jurisdiction=jurisdiction,
+        filing_type=filing_type,
+    )
+    click.echo(f"Matter: {matter}")
+    click.echo(f"Status: {result.status}")
+    if result.approval_source:
+        click.echo(f"Approval source: {result.approval_source}")
+    for note in result.notes:
+        click.echo(f"  - {note}")
+    if result.status == "PENDING_REVIEW":
+        click.echo(f"Review folder: {ids['review']} — open it, review the packet, "
+                   f"then place an APPROVED marker or rerun with --submit.")
+    else:
+        click.echo(f"Filed folder: {ids['filed']} — packet + approval record uploaded.")
 
 
 @cli.command("ask")
