@@ -17,3 +17,6 @@ data/*.sqlite
 # bulk statutory data (regenerable via scripts/build_midwest_statutes.py)
 data/raw/
 *.parquet
+
+# stray operator backups (not source)
+*.bak-*
